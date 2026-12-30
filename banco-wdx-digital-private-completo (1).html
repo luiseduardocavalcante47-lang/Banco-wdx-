@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Banco WDX Digital Private — Luxo, Verdade & Taxa Zero</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', Roboto, sans-serif; }
+    body {
+      background-color: #060911;
+      color: #f8fafc;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+    .app-container {
+      width: 100%;
+      max-width: 460px;
+      background-color: #0c1220;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      border-left: 1px solid #1e293b;
+      border-right: 1px solid #1e293b;
+      position: relative;
+      padding-bottom: 76px;
+    }
+    /* TELA DE LOGIN */
+    #login-screen {
+      padding: 36px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      flex: 1;
+    }
+    .brand-badge {
+      align-self: center;
+      background: rgba(234, 179, 8, 0.15);
+      border: 1px solid rgba(234, 179, 8, 0.4);
+      color: #facc15;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 20px;
+      margin-bottom: 12px;
+      letter-spacing: 0.5px;
+    }
+    .logo-title {
+      font-size: 30px;
+      font-weight: 900;
+      color: #38bdf8;
+      text-align: center;
+      letter-spacing: 1.5px;
+      margin-bottom: 4px;
+    }
+    .logo-sub {
+      text-align: center;
+      color: #94a3b8;
+      font-size: 13px;
+      margin-bottom: 24px;
+      line-height: 1.4;
+    }
+    .profile-selector {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .profile-opt {
+      background: #162033;
+      border: 1px solid #334155;
+      color: #cbd5e1;
+      padding: 10px 8px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      text-align: center;
+      cursor: pointer;
+    }
+    .profile-opt.selected {
+      border-color: #38bdf8;
+      background: #172554;
+      color: #38bdf8;
+    }
+    .input-group { margin-bottom: 14px; }
+    .input-group label { display: block; font-size: 12px; color: #cbd5e1; margin-bottom: 5px; }
+    .input-group input, .input-group select {
+      width: 100%;
+      padding: 13px;
+      border-radius: 10px;
+      border: 1px solid #334155;
+      background-color: #162033;
+      color: #fff;
+      font-size: 14px;
+    }
+    .btn-primary {
+      width: 100%;
+      padding: 15px;
+      background: linear-gradient(90deg, #0284c7, #2563eb);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+    .founder-footer {
+      text-align: center;
+      margin-top: 24px;
+      font-size: 12px;
+      color: #94a3b8;
+      line-height: 1.5;
+    }
+    /* TOP BAR */
+    #main-screen { display: none; flex-direction: column; flex: 1; }
+    .top-bar {
+      background-color: #11192b;
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #1e293b;
+    }
+    .top-brand { font-weight: 800; font-size: 16px; color: #38bdf8; }
+    .top-founder { font-size: 11px; color: #94a3b8; }
+    .top-actions { display: flex; gap: 8px; align-items: center; }
+    .icon-btn {
+      background: #1e293b;
+      border: 1px solid #334155;
+      color: #f8fafc;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    /* ALERTAS */
+    .alerts-modal {
+      display: none;
+      background: #162033;
+      border: 1px solid #38bdf8;
+      margin: 12px 16px 0 16px;
+      padding: 14px;
+      border-radius: 14px;
+    }
+    .alert-item {
+      background: #0f172a;
+      padding: 10px;
+      border-radius: 8px;
+      margin-top: 8px;
+      font-size: 12px;
+      border-left: 3px solid #facc15;
+    }
+    /* SALDO PRIVATE */
+    .balance-card {
+      background: linear-gradient(135deg, #172554 0%, #0f172a 100%);
+      margin: 16px;
+      padding: 18px;
+      border-radius: 18px;
+      border: 1px solid #1d4ed8;
+    }
+    .balance-top { display: flex; justify-content: space-between; align-items: center; }
+    .balance-val { font-size: 28px; font-weight: 800; margin: 8px 0; color: #ffffff; }
+    .status-strip {
+      background: rgba(16, 185, 129, 0.15);
+      color: #34d399;
+      font-size: 11px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+    /* GRADE DE ATALHOS */
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      padding: 0 16px;
+      margin-bottom: 16px;
+    }
+    .quick-btn {
+      background: #162033;
+      border: 1px solid #2a395c;
+      border-radius: 12px;
+      padding: 10px 4px;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 600;
+      color: #e2e8f0;
+      cursor: pointer;
+    }
+    .quick-btn.active { border-color: #38bdf8; background: #172554; color: #38bdf8; }
+    /* PAINÉIS */
+    .panel {
+      display: none;
+      margin: 0 16px 16px 16px;
+      background: #11192b;
+      border: 1px solid #263554;
+      border-radius: 16px;
+      padding: 16px;
+    }
+    .panel.active { display: block; }
+    .panel-title { font-size: 16px; font-weight: 700; color: #38bdf8; margin-bottom: 10px; }
+    /* PROXY IA */
+    .proxy-box {
+      background: #162033;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+    .proxy-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+    .chip {
+      background: #1e293b;
+      border: 1px solid #38bdf8;
+      color: #38bdf8;
+      font-size: 11px;
+      padding: 5px 9px;
+      border-radius: 14px;
+      cursor: pointer;
+    }
+    /* EXTRATO */
+    .tx-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid #1e293b;
+      font-size: 13px;
+    }
+    .tx-sub { font-size: 11px; color: #94a3b8; }
+    /* DADOS BANCÁRIOS CELCOIN 509 */
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid #1e293b;
+      font-size: 13px;
+    }
+    .btn-action {
+      width: 100%;
+      margin-top: 12px;
+      padding: 12px;
+      background: #0284c7;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .btn-green { background: #059669; }
+    .btn-danger { background: #dc2626; }
+    .btn-purple { background: #7c3aed; }
+    /* CARTÃO VIRTUAL */
+    .virtual-card {
+      background: linear-gradient(135deg, #0284c7 0%, #1e1b4b 100%);
+      border-radius: 16px;
+      padding: 18px;
+      border: 1px solid #38bdf8;
+      margin-bottom: 12px;
+    }
+    .virtual-card.blocked { opacity: 0.45; filter: grayscale(85%); }
+    /* TABELA QUEM SOMOS */
+    table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 10px; }
+    th, td { border: 1px solid #2a395c; padding: 8px; text-align: left; }
+    th { background: #172554; color: #38bdf8; }
+    /* VIDEO PLAYER INTEGRADO */
+    .video-stage {
+      background: radial-gradient(circle at top, #1e1b4b, #090d16);
+      border: 2px solid #38bdf8;
+      border-radius: 18px;
+      padding: 20px 16px;
+      text-align: center;
+      min-height: 270px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 0 25px rgba(56, 189, 248, 0.25);
+    }
+    .scene-tag {
+      align-self: center;
+      background: rgba(56, 189, 248, 0.2);
+      color: #38bdf8;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 12px;
+    }
+    .scene-icon { font-size: 44px; margin: 10px 0; }
+    .scene-headline { font-size: 18px; font-weight: 800; color: #ffffff; line-height: 1.3; }
+    .scene-caption { font-size: 13px; color: #cbd5e1; margin-top: 8px; line-height: 1.4; }
+    .progress-bar {
+      width: 100%;
+      height: 6px;
+      background: #1e293b;
+      border-radius: 4px;
+      overflow: hidden;
+      margin-top: 14px;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #38bdf8, #34d399);
+      transition: width 0.3s linear;
+    }
+    /* BARRA INFERIOR */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      max-width: 460px;
+      background: #11192b;
+      border-top: 1px solid #1e293b;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 8px 4px;
+    }
+    .nav-item {
+      text-align: center;
+      font-size: 11px;
+      color: #94a3b8;
+      cursor: pointer;
+    }
+    .nav-item.active { color: #38bdf8; font-weight: 700; }
+  </style>
+</head>
+<body>
+
+<div class="app-container">
+  <!-- TELA DE LOGIN ORIGINAL PRESERVADA -->
+  <div id="login-screen">
+    <div class="brand-badge">Taxa Zero • Private & Comércio Legal</div>
+    <div class="logo-title">BANCO WDX DIGITAL</div>
+    <div class="logo-sub">Verdade, sinceridade e inovação mundial: sem taxa de maquininha, Pix ou débito, e com retorno mensal garantido.</div>
+
+    <div class="profile-selector">
+      <div class="profile-opt selected" onclick="selecionarPerfil(this)">Comerciante / Empresa (CNPJ)</div>
+      <div class="profile-opt" onclick="selecionarPerfil(this)">Cliente / Consumidor (CPF)</div>
+    </div>
+
+    <div class="input-group">
+      <label>Titular</label>
+      <input type="text" value="Welker de Araújo Montenegro">
+    </div>
+    <div class="input-group">
+      <label>Chave de Segurança</label>
+      <input type="password" value="123456">
+    </div>
+
+    <button class="btn-primary" onclick="entrarConta()">Acessar Conta WDX Private</button>
+
+    <div class="founder-footer">
+      Idealizado por <strong>Welker de Araújo Montenegro</strong><br>
+      Taxa Zero • Sem corrupção • 100% dentro da lei
+    </div>
+  </div>
+
+  <!-- TELA PRINCIPAL -->
+  <div id="main-screen">
+    <div class="top-bar">
+      <div>
+        <div class="top-brand">WDX • BANCO WDX DIGITAL</div>
+        <div class="top-founder">Fundador: Welker de Araújo Montenegro</div>
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn" onclick="toggleAlertas()">🔔 3</button>
+        <button class="icon-btn" onclick="sairConta()">🚪 Sair</button>
+      </div>
+    </div>
+
+    <!-- CENTRAL DE ALERTAS -->
+    <div id="alerts-box" class="alerts-modal">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <strong style="color:#38bdf8; font-size:13px;">🔔 Central de Alertas WDX</strong>
+        <button class="icon-btn" onclick="toggleAlertas()">✕ Fechar</button>
+      </div>
+      <div class="alert-item"><strong>💎 Taxa Zero Ativa (Maquininha, Pix e Débito)</strong><br>Você não paga aluguel de maquininha nem tarifas nas vendas no Pix e Débito. Premissa WDX • Sem Exploração</div>
+      <div class="alert-item"><strong>💰 Retorno Mensal Disponível</strong><br>Seu repasse mensal transparente (+ R$ 320,00) foi creditado integralmente. Hoje • 100% na Lei</div>
+      <div class="alert-item"><strong>⚖ Auditoria Fiscal Ativa</strong><br>Pasta de Notas pronta para foto e autoanálise automática de tributos. Sistema WDX Protegido</div>
+    </div>
+
+    <!-- SALDO -->
+    <div class="balance-card">
+      <div class="balance-top">
+        <span style="font-size:12px; color:#93c5fd;">Titular: Welker de Araújo Montenegro</span>
+        <button class="icon-btn" onclick="toggleSaldo()">👁 Ocultar</button>
+      </div>
+      <div class="balance-val" id="saldo-texto">R$ 25.480,00</div>
+      <div class="status-strip">✔ Pix, Débito e Maquininha: R$ 0,00 • Retorno Mensal: Ativo • Celcoin 509</div>
+    </div>
+
+    <!-- MENU COMPLETO (ORIGINAL + NOVAS ABAS) -->
+    <div class="quick-grid">
+      <div class="quick-btn active" onclick="abrirPainel('inicio', this)">🏦 Início</div>
+      <div class="quick-btn" onclick="abrirPainel('notas', this)">📸 Foto Nota</div>
+      <div class="quick-btn" onclick="abrirPainel('pix', this)">💠 Pix Grátis</div>
+      <div class="quick-btn" onclick="abrirPainel('conta509', this)">🏛 Conta 509</div>
+      <div class="quick-btn" onclick="abrirPainel('cartao', this)">💳 Cartão</div>
+      <div class="quick-btn" onclick="abrirPainel('credito', this)">💰 Crédito</div>
+      <div class="quick-btn" onclick="abrirPainel('quemsomos', this)">⚖ Quem Somos</div>
+      <div class="quick-btn" onclick="abrirPainel('video', this)">🎬 Vídeo & Ads</div>
+    </div>
+
+    <!-- PAINEL 1: INÍCIO (PROXY IA + OPERAÇÕES AUDITADAS) -->
+    <div id="painel-inicio" class="panel active">
+      <div class="proxy-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+          <strong style="color:#38bdf8; font-size:14px;">🤖 Proxy de Comando WDX</strong>
+          <span style="font-size:11px; color:#34d399;">● IA ATIVA</span>
+        </div>
+        <div id="proxy-resposta" style="font-size:12px; color:#cbd5e1; line-height:1.4;">
+          Olá, <strong>Welker</strong>! Sou o Assistente Proxy do Banco WDX. Aqui você tem <strong>Taxa Zero</strong> na maquininha, Pix e débito. Toque nos comandos ou digite o que deseja fazer.
+        </div>
+        <div class="proxy-chips">
+          <span class="chip" onclick="comandoProxy('taxa')">💎 Modelo Taxa Zero</span>
+          <span class="chip" onclick="comandoProxy('saldo')">💰 Saldo e Retorno</span>
+          <span class="chip" onclick="abrirPainel('notas', document.querySelectorAll('.quick-btn')[1])">📸 Analisar Nota</span>
+          <span class="chip" onclick="abrirPainel('pix', document.querySelectorAll('.quick-btn')[2])">💠 Fazer Pix</span>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <input type="text" id="proxy-input" placeholder="Pergunte ao Proxy WDX..." style="flex:1; padding:9px; border-radius:8px; border:1px solid #334155; background:#0f172a; color:#fff; font-size:12px;">
+          <button class="icon-btn" style="background:#0284c7; border:none;" onclick="enviarProxyTexto()">Enviar</button>
+        </div>
+      </div>
+
+      <div class="panel-title">Últimas Operações Auditadas</div>
+      <div id="lista-operacoes">
+        <div class="tx-item">
+          <div>
+            <strong>Retorno Mensal WDX — Fidelidade</strong>
+            <div class="tx-sub">Divisão transparente de resultados • Taxa Zero</div>
+          </div>
+          <div style="text-align:right;">
+            <strong style="color:#34d399;">+ R$ 320,00</strong>
+            <div class="tx-sub">✔ Benefício Mensal</div>
+          </div>
+        </div>
+        <div class="tx-item">
+          <div>
+            <strong>NF-e #004821 — Fornecedor Alimentos</strong>
+            <div class="tx-sub">Autoanálise WDX: CNPJ Ativo • Tributos OK</div>
+          </div>
+          <div style="text-align:right;">
+            <strong style="color:#f87171;">- R$ 1.240,00</strong>
+            <div class="tx-sub">✔ Aprovada na Lei</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAINEL 2: PASTA DE NOTAS -->
+    <div id="painel-notas" class="panel">
+      <div class="panel-title">📁 Pasta de Conferência & Autoanálise Legal</div>
+      <p style="font-size:12px; color:#cbd5e1;">Tire foto da Nota Fiscal, Cupom ou Boleto. O sistema verifica autenticidade, CNPJ e impostos para garantir que está tudo dentro da lei.</p>
+      <div class="input-group">
+        <label>📸 Selecionar Foto da Nota / Documento</label>
+        <input type="file" accept="image/*" capture="environment">
+      </div>
+      <div class="input-group">
+        <label>Valor da Nota para Conferência (R$)</label>
+        <input type="number" id="nota-valor" value="450.00">
+      </div>
+      <button class="btn-action" onclick="analisarNota()">🔍 Iniciar Autoanálise Legal</button>
+
+      <div id="parecer-nota" style="background:#162033; padding:12px; border-radius:10px; margin-top:12px; font-size:12px; border-left:3px solid #34d399;">
+        <strong>⚖ Parecer Técnico — Banco WDX</strong><br>
+        Autenticidade SEFAZ: ✔ Válida<br>
+        CNPJ do Emissor: ✔ Regular e Ativo<br>
+        Cálculo Tributário (ICMS/ISS): ✔ 100% na Lei<br>
+        Risco de Fraude: ✔ Zero
+        <button class="btn-action btn-green" onclick="pagarNota()">✅ Confirmar Pagamento na Lei</button>
+      </div>
+    </div>
+
+    <!-- PAINEL 3: PIX GRÁTIS (ENVIO + DEPÓSITO) -->
+    <div id="painel-pix" class="panel">
+      <div class="panel-title">💠 Pix Transparente WDX — Taxa Zero</div>
+      <p style="font-size:12px; color:#cbd5e1;">Transferências instantâneas 100% gratuitas com comprovante auditado e registro legal.</p>
+      <div class="input-group">
+        <label>Chave Pix (CPF, CNPJ, Celular ou E-mail)</label>
+        <input type="text" id="pix-chave" placeholder="Digite a chave Pix">
+      </div>
+      <div class="input-group">
+        <label>Valor da Transferência (R$)</label>
+        <input type="number" id="pix-valor" placeholder="Ex: 150.00">
+      </div>
+      <button class="btn-action" onclick="fazerPix()">Transferir Agora (Taxa R$ 0,00)</button>
+
+      <hr style="border-color:#1e293b; margin:18px 0;">
+      <div class="panel-title" style="color:#34d399;">⬇ Receber / Depósito via Pix</div>
+      <div class="input-group">
+        <label>Valor do Recebimento Pix (R$)</label>
+        <input type="number" id="pix-dep-valor" placeholder="Ex: 500.00">
+      </div>
+      <button class="btn-action btn-green" onclick="depositarPix()">Simular Recebimento Pix</button>
+    </div>
+
+    <!-- PAINEL 4: CONTA OFICIAL CELCOIN 509 -->
+    <div id="painel-conta509" class="panel">
+      <div class="panel-title">🏦 Dados Bancários Oficiais (BaaS)</div>
+      <div class="info-row"><span>Instituição Liquidante:</span><strong>509 - Celcoin IP S.A. (WDX)</strong></div>
+      <div class="info-row"><span>Código do Banco:</span><strong>509</strong></div>
+      <div class="info-row"><span>ISPB (Pix/STR):</span><strong>13935893</strong></div>
+      <div class="info-row"><span>Agência:</span><strong>0001</strong></div>
+      <div class="info-row"><span>Conta Digital WDX:</span><strong>849201-5</strong></div>
+      <div style="font-size:11px; color:#94a3b8; margin-top:10px;">
+        Operação regulada pelo Banco Central com infraestrutura oficial Celcoin IP S.A. (Código 509).
+      </div>
+      <button class="btn-action" onclick="copiarDados509()">Copiar Dados Bancários 509</button>
+    </div>
+
+    <!-- PAINEL 5: CARTÃO VIRTUAL -->
+    <div id="painel-cartao" class="panel">
+      <div class="panel-title">💳 Cartão Virtual WDX Private</div>
+      <div class="virtual-card" id="vc-box">
+        <div style="display:flex; justify-content:space-between; margin-bottom:18px;">
+          <strong>BANCO WDX PRIVATE</strong>
+          <span id="vc-status" style="font-size:11px;">● ATIVO</span>
+        </div>
+        <div style="font-size:18px; letter-spacing:2px; font-weight:700; margin-bottom:16px;">5491 8820 4419 7703</div>
+        <div style="display:flex; justify-content:space-between; font-size:11px;">
+          <div>TITULAR<br><strong>WELKER A MONTENEGRO</strong></div>
+          <div>VAL<br><strong>09/31</strong></div>
+          <div>CVV<br><strong>842</strong></div>
+        </div>
+      </div>
+      <button class="btn-action" onclick="copiarCartao()">Copiar Número do Cartão</button>
+      <button class="btn-action btn-danger" id="btn-bloq" onclick="alternarCartao()">Bloquear Cartão Temporariamente</button>
+    </div>
+
+    <!-- PAINEL 6: CRÉDITO & INVESTIMENTOS -->
+    <div id="painel-credito" class="panel">
+      <div class="panel-title">💰 Simulador de Crédito & CDB WDX</div>
+      <div class="input-group">
+        <label>Valor do Empréstimo (R$)</label>
+        <input type="number" id="emp-valor" value="5000" oninput="simularCredito()">
+      </div>
+      <div class="input-group">
+        <label>Parcelas (Taxa Ética 1,89% a.m.)</label>
+        <select id="emp-parcelas" onchange="simularCredito()">
+          <option value="6">6x parcelas</option>
+          <option value="12" selected>12x parcelas</option>
+          <option value="24">24x parcelas</option>
+        </select>
+      </div>
+      <div id="emp-res" style="background:#162033; padding:10px; border-radius:8px; font-size:13px;">
+        Parcela: <strong>12x de R$ 469,48</strong> • Total: <strong>R$ 5.633,76</strong>
+      </div>
+      <button class="btn-action btn-green" onclick="contratarCredito()">Contratar e Creditar na Conta</button>
+
+      <hr style="border-color:#1e293b; margin:16px 0;">
+      <div class="panel-title">📈 Investimentos Liquidez Diária</div>
+      <button class="btn-action" onclick="investirCDB(1000)">Aplicar R$ 1.000 no CDB WDX (105% CDI)</button>
+    </div>
+
+    <!-- PAINEL 7: QUEM SOMOS (PRESERVADO NA ÍNTEGRA) -->
+    <div id="painel-quemsomos" class="panel">
+      <div class="panel-title">🏛 Quem Somos & Modelo Taxa Zero</div>
+      <p style="font-size:12px; color:#cbd5e1; line-height:1.5;">
+        O <strong>Banco WDX Digital</strong> nasceu para eliminar a exploração financeira. Não cobramos taxa de maquininha, nem tarifa de Pix ou débito. Operamos 100% dentro da lei e sem corrupção.
+      </p>
+      <p style="font-size:12px; color:#cbd5e1; line-height:1.5;">
+        <strong>🤝 O Dinheiro Pertence a Você + Retorno Mensal:</strong> Nós não queremos ficar com o dinheiro do cliente nem do comerciante, porque o dinheiro pertence a eles. Por isso, dividimos os resultados gerados pela movimentação da rede em forma de Retorno Mensal.
+      </p>
+      <table>
+        <tr><th>Serviço</th><th>Para Você</th><th>Receita Ética WDX</th></tr>
+        <tr><td><strong>Pix e Débito</strong></td><td>Taxa Zero (Grátis)</td><td>Rendimento em títulos públicos (Tesouro)</td></tr>
+        <tr><td><strong>Maquininha WDX</strong></td><td>Sem aluguel e sem taxa</td><td>Intercâmbio pago pelas bandeiras</td></tr>
+        <tr><td><strong>Gestão & Auditoria</strong></td><td>Conferência gratuita</td><td>Assinaturas opcionais e seguros</td></tr>
+      </table>
+      <div style="margin-top:12px; font-size:12px; color:#facc15;">
+        Idealização e Fundador: <strong>Welker de Araújo Montenegro</strong>
+      </div>
+    </div>
+
+    <!-- PAINEL 8: VÍDEO COMERCIAL ANIMADO + ANÚNCIO NEUROVENDAS -->
+    <div id="painel-video" class="panel">
+      <div class="panel-title">🎬 Vídeo Comercial & Neurovendas</div>
+      <div class="video-stage">
+        <div class="scene-tag" id="v-tag">CENA 1 DE 5 • NEUROVENDAS</div>
+        <div class="scene-icon" id="v-icon">🧠</div>
+        <div class="scene-headline" id="v-title">Seu cérebro odeia perder dinheiro com taxas escondidas.</div>
+        <div class="scene-caption" id="v-desc">Chegou o Banco WDX Digital: verdade, transparência e tecnologia de ponta para o seu bolso.</div>
+        <div class="progress-bar"><div class="progress-fill" id="v-bar"></div></div>
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px;">
+        <button class="btn-action btn-green" style="margin:0;" onclick="iniciarVideo()">▶ Iniciar Vídeo (30s)</button>
+        <button class="btn-action btn-danger" style="margin:0;" onclick="pararVideo()">⏹ Parar</button>
+      </div>
+      <button class="btn-action btn-purple" onclick="copiarAnuncioFB()">📋 Copiar Anúncio Completo para Facebook</button>
+    </div>
+  </div>
+
+  <!-- BARRA INFERIOR -->
+  <div class="bottom-nav" id="bottom-nav" style="display:none;">
+    <div class="nav-item active" onclick="abrirPainel('inicio', this)">🏦<br>Início</div>
+    <div class="nav-item" onclick="abrirPainel('notas', this)">📁<br>Notas</div>
+    <div class="nav-item" onclick="abrirPainel('pix', this)">💠<br>Pix</div>
+    <div class="nav-item" onclick="abrirPainel('quemsomos', this)">🏛<br>Quem Somos</div>
+    <div class="nav-item" onclick="abrirPainel('video', this)">🎬<br>Vídeo</div>
+  </div>
+</div>
+
+<script>
+  let saldo = 25480.00;
+  let saldoOculto = false;
+  let cartaoBloq = false;
+  let videoTimer = null;
+
+  const cenas = [
+    { tag: "CENA 1 DE 5 • GATILHO NEURAL", icon: "🧠", title: "Seu cérebro odeia perder dinheiro com taxas escondidas.", desc: "Bancos antigos lucram com tarifas abusivas. O Banco WDX Digital nasceu para acabar com a exploração.", fala: "Seu cérebro odeia perder dinheiro com taxas escondidas. O Banco WDX Digital nasceu para acabar com a exploração." },
+    { tag: "CENA 2 DE 5 • PREMISSA WDX", icon: "💎", title: "Taxa Zero Real + Retorno Mensal Garantido.", desc: "Zero aluguel de maquininha, Pix grátis, débito grátis e divisão transparente de resultados.", fala: "Aqui você tem taxa zero real na maquininha, Pix e débito, além de retorno mensal garantido." },
+    { tag: "CENA 3 DE 5 • SEGURANÇA REGULADA", icon: "🏦", title: "Estrutura Bancária Celcoin 509.", desc: "Operação regulada e autorizada pelo Banco Central (ISPB 13935893) para sua total tranquilidade.", fala: "Toda operação conta com a segurança regulada da Celcoin, banco 509, autorizada pelo Banco Central." },
+    { tag: "CENA 4 DE 5 • TECNOLOGIA COMPLETA", icon: "⚡", title: "Super App Completo na Palma da Mão.", desc: "Pix instantâneo, Cartão Virtual com bloqueio, Crédito na hora, CDB 105% CDI e Auditoria Fiscal por IA.", fala: "Pix instantâneo, cartão virtual, crédito na hora, investimentos e auditoria fiscal por inteligência artificial." },
+    { tag: "CENA 5 DE 5 • CHAMADA PARA AÇÃO", icon: "🚀", title: "Banco WDX Digital Private", desc: "Idealizado por Welker de Araújo Montenegro. Clique em Saiba Mais e abra sua conta agora!", fala: "Banco WDX Digital, idealizado por Welker de Araújo Montenegro. Clique em saiba mais e abra sua conta agora." }
+  ];
+
+  function fmt(v) {
+    return v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+  }
+
+  function atualizarSaldo() {
+    document.getElementById('saldo-texto').innerText = saldoOculto ? "R$ ••••••" : fmt(saldo);
+  }
+
+  function selecionarPerfil(el) {
+    document.querySelectorAll('.profile-opt').forEach(o => o.classList.remove('selected'));
+    el.classList.add('selected');
+  }
+
+  function entrarConta() {
+    document.getElementById('login-screen').style.display = 'none';
+    document.getElementById('main-screen').style.display = 'flex';
+    document.getElementById('bottom-nav').style.display = 'grid';
+  }
+
+  function sairConta() {
+    pararVideo();
+    document.getElementById('main-screen').style.display = 'none';
+    document.getElementById('bottom-nav').style.display = 'none';
+    document.getElementById('login-screen').style.display = 'flex';
+  }
+
+  function toggleAlertas() {
+    const box = document.getElementById('alerts-box');
+    box.style.display = box.style.display === 'block' ? 'none' : 'block';
+  }
+
+  function toggleSaldo() {
+    saldoOculto = !saldoOculto;
+    atualizarSaldo();
+  }
+
+  function abrirPainel(id, el) {
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.quick-btn, .nav-item').forEach(b => b.classList.remove('active'));
+    document.getElementById('painel-' + id).classList.add('active');
+    if (el) el.classList.add('active');
+  }
+
+  function addOperacao(titulo, sub, valor, positivo) {
+    const lista = document.getElementById('lista-operacoes');
+    const div = document.createElement('div');
+    div.className = 'tx-item';
+    div.innerHTML = `<div><strong>${titulo}</strong><div class="tx-sub">${sub}</div></div><div style="text-align:right;"><strong style="color:${positivo ? '#34d399' : '#f87171'};">${positivo ? '+' : '-'} ${fmt(valor)}</strong><div class="tx-sub">✔ Auditado na Lei</div></div>`;
+    lista.prepend(div);
+  }
+
+  function comandoProxy(tipo) {
+    const resp = document.getElementById('proxy-resposta');
+    if (tipo === 'taxa') resp.innerHTML = "💎 <strong>Modelo Taxa Zero:</strong> No Banco WDX você não paga aluguel de maquininha nem tarifa no Pix ou Débito. Nossa receita vem de títulos públicos e intercâmbio das bandeiras.";
+    if (tipo === 'saldo') resp.innerHTML = `💰 <strong>Saldo Auditado:</strong> Você possui <strong>${fmt(saldo)}</strong> disponíveis e seu Retorno Mensal (+ R$ 320,00) está ativo.`;
+  }
+
+  function enviarProxyTexto() {
+    const txt = document.getElementById('proxy-input').value.trim();
+    if (!txt) return;
+    document.getElementById('proxy-resposta').innerHTML = `🤖 <strong>Proxy WDX:</strong> Comando <em>"${txt}"</em> processado com sucesso sob a premissa Taxa Zero e liquidação Celcoin 509.`;
+    document.getElementById('proxy-input').value = '';
+  }
+
+  function analisarNota() {
+    alert("Autoanálise concluída: Nota Fiscal validada na SEFAZ, CNPJ regular e 100% dentro da lei!");
+  }
+
+  function pagarNota() {
+    const v = parseFloat(document.getElementById('nota-valor').value);
+    if (isNaN(v) || v <= 0 || v > saldo) { alert("Valor inválido ou saldo insuficiente."); return; }
+    saldo -= v;
+    atualizarSaldo();
+    addOperacao("Pagamento Nota Auditada", "Autoanálise WDX • 100% na Lei", v, false);
+    alert("Pagamento realizado com sucesso!");
+  }
+
+  function fazerPix() {
+    const chave = document.getElementById('pix-chave').value.trim();
+    const v = parseFloat(document.getElementById('pix-valor').value);
+    if (!chave || isNaN(v) || v <= 0 || v > saldo) { alert("Verifique a chave Pix e o saldo disponível."); return; }
+    saldo -= v;
+    atualizarSaldo();
+    addOperacao(`Pix Enviado (${chave})`, "Taxa R$ 0,00 • Celcoin 509", v, false);
+    document.getElementById('pix-chave').value = '';
+    document.getElementById('pix-valor').value = '';
+    alert("Pix realizado com Taxa R$ 0,00!");
+  }
+
+  function depositarPix() {
+    const v = parseFloat(document.getElementById('pix-dep-valor').value);
+    if (isNaN(v) || v <= 0) { alert("Digite um valor válido."); return; }
+    saldo += v;
+    atualizarSaldo();
+    addOperacao("Depósito Recebido via Pix", "Liquidação Celcoin 509 • Taxa Zero", v, true);
+    document.getElementById('pix-dep-valor').value = '';
+    alert(`Recebimento Pix de ${fmt(v)} creditado!`);
+  }
+
+  function copiarDados509() {
+    navigator.clipboard.writeText("Banco WDX Digital
+Instituição: 509 - Celcoin IP S.A.
+ISPB: 13935893
+Agência: 0001
+Conta: 849201-5").then(() => alert("Dados bancários Celcoin 509 copiados!"));
+  }
+
+  function copiarCartao() {
+    if (cartaoBloq) { alert("Desbloqueie o cartão primeiro."); return; }
+    navigator.clipboard.writeText("5491 8820 4419 7703").then(() => alert("Número do cartão virtual copiado!"));
+  }
+
+  function alternarCartao() {
+    cartaoBloq = !cartaoBloq;
+    document.getElementById('vc-box').classList.toggle('blocked', cartaoBloq);
+    document.getElementById('vc-status').innerText = cartaoBloq ? "● BLOQUEADO" : "● ATIVO";
+    document.getElementById('btn-bloq').innerText = cartaoBloq ? "Desbloquear Cartão Virtual" : "Bloquear Cartão Temporariamente";
+  }
+
+  function simularCredito() {
+    const v = parseFloat(document.getElementById('emp-valor').value) || 0;
+    const p = parseInt(document.getElementById('emp-parcelas').value);
+    const t = 0.0189;
+    if (v <= 0) return;
+    const parc = v * ((t * Math.pow(1 + t, p)) / (Math.pow(1 + t, p) - 1));
+    document.getElementById('emp-res').innerHTML = `Parcela: <strong>${p}x de ${fmt(parc)}</strong> • Total: <strong>${fmt(parc * p)}</strong>`;
+  }
+
+  function contratarCredito() {
+    const v = parseFloat(document.getElementById('emp-valor').value);
+    const p = document.getElementById('emp-parcelas').value;
+    if (isNaN(v) || v <= 0) return;
+    saldo += v;
+    atualizarSaldo();
+    addOperacao(`Crédito WDX (${p}x)`, "Taxa Ética • Sem Exploração", v, true);
+    alert(`Crédito de ${fmt(v)} liberado na sua conta!`);
+  }
+
+  function investirCDB(v) {
+    if (v > saldo) { alert("Saldo insuficiente."); return; }
+    saldo -= v;
+    atualizarSaldo();
+    addOperacao("Aplicação CDB WDX (105% CDI)", "Liquidez Diária", v, false);
+    alert(`Aplicação de ${fmt(v)} confirmada!`);
+  }
+
+  function falarTexto(texto) {
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+      const msg = new SpeechSynthesisUtterance(texto);
+      msg.lang = 'pt-BR';
+      msg.rate = 1.05;
+      window.speechSynthesis.speak(msg);
+    }
+  }
+
+  function iniciarVideo() {
+    pararVideo();
+    let idx = 0;
+    function mostrarCena() {
+      if (idx >= cenas.length) {
+        document.getElementById('v-bar').style.width = "100%";
+        return;
+      }
+      const c = cenas[idx];
+      document.getElementById('v-tag').innerText = c.tag;
+      document.getElementById('v-icon').innerText = c.icon;
+      document.getElementById('v-title').innerText = c.title;
+      document.getElementById('v-desc').innerText = c.desc;
+      document.getElementById('v-bar').style.width = (((idx + 1) / cenas.length) * 100) + "%";
+      falarTexto(c.fala);
+      idx++;
+    }
+    mostrarCena();
+    videoTimer = setInterval(mostrarCena, 6000);
+  }
+
+  function pararVideo() {
+    if (videoTimer) clearInterval(videoTimer);
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    document.getElementById('v-bar').style.width = "0%";
+  }
+
+  function copiarAnuncioFB() {
+    const texto = `🧠 Seu cérebro odeia perder dinheiro — e mais ainda pagar taxas escondidas.
+
+Chegou o BANCO WDX DIGITAL PRIVATE, idealizado por Welker de Araújo Montenegro: verdade, sinceridade e tecnologia financeira de ponta!
+
+✅ Taxa Zero Real na maquininha, Pix e débito
+✅ Retorno Mensal transparente direto na sua conta
+✅ Segurança regulada via Celcoin IP S.A. (Código 509 / ISPB 13935893)
+✅ Cartão Virtual, Crédito na hora, CDB 105% CDI e Auditoria Fiscal por IA
+
+👇 Clique em "Saiba Mais" e venha para o Banco WDX Digital!`;
+    navigator.clipboard.writeText(texto).then(() => alert("Anúncio completo de neurovendas copiado para o Facebook!"));
+  }
+</script>
+
+</body>
+</html>
